@@ -1,0 +1,11 @@
+groups:
+  - name: app-alerts
+    rules:
+      - alert: AppDown
+        expr: up{job="taskboard-app"} == 0
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "TaskBoard app is DOWN"
+          description: "Prometheus no puede scrapear /metrics en app:3000"
